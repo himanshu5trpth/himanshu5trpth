@@ -222,10 +222,10 @@ def render_diagram(mode, p):
   <text x="334" y="172" text-anchor="middle" fill="{g}" font-size="9.5px">AII</text>
 
   <!-- Arrows: Multi-Agent -> Neural Cortex (propose) & Symbolic Circuit (verify) -->
-  <line x1="158" y1="186" x2="158" y2="216" stroke="{h}" stroke-width="1.6" marker-end="url(#arr-h-{mode})"/>
-  <text x="148" y="205" text-anchor="end" fill="{h}" font-size="9.5px">propose</text>
-  <line x1="284" y1="186" x2="284" y2="216" stroke="{k}" stroke-width="1.6" marker-end="url(#arr-k-{mode})"/>
-  <text x="294" y="205" fill="{k}" font-size="9.5px">verify</text>
+  <line x1="158" y1="186" x2="158" y2="216" stroke="{k}" stroke-width="1.6" marker-end="url(#arr-k-{mode})"/>
+  <text x="148" y="205" text-anchor="end" fill="{k}" font-size="9.5px">propose</text>
+  <line x1="284" y1="186" x2="284" y2="216" stroke="{h}" stroke-width="1.6" marker-end="url(#arr-h-{mode})"/>
+  <text x="294" y="205" fill="{h}" font-size="9.5px">verify</text>
 
   <!-- 3. NEURO-SYMBOLIC SPLIT BRAIN (Neural Cortex Left <-> PCB Circuit Right) -->
   <!-- Left Hemisphere: Organic Brain Cortex -->
@@ -236,8 +236,8 @@ def render_diagram(mode, p):
            C112 432, 124 462, 148 474
            C158 498, 184 510, 204 512
            C210 512, 214 506, 214 498 Z"
-        fill="{h}" fill-opacity="0.12" stroke="{h}" stroke-width="2.3" stroke-linejoin="round"/>
-  <g fill="none" stroke="{h}" stroke-width="2" stroke-linecap="round">
+        fill="{k}" fill-opacity="0.12" stroke="{k}" stroke-width="2.3" stroke-linejoin="round"/>
+  <g fill="none" stroke="{k}" stroke-width="2" stroke-linecap="round">
     <path d="M206 246 C182 246, 170 260, 174 278 C178 292, 194 292, 204 284"/>
     <path d="M148 274 C158 286, 154 306, 136 310"/>
     <path d="M124 338 C144 332, 166 342, 172 360 C178 376, 160 390, 142 384"/>
@@ -245,14 +245,14 @@ def render_diagram(mode, p):
     <path d="M124 428 C142 438, 164 436, 180 426 C194 418, 204 432, 198 448 C192 462, 172 462, 158 456"/>
     <path d="M152 478 C172 476, 188 486, 186 500"/>
   </g>
-  <text x="158" y="528" text-anchor="middle" fill="{h}" font-size="9.5px" font-weight="600">NEURAL (LLM · ITI)</text>
+  <text x="158" y="528" text-anchor="middle" fill="{k}" font-size="9.5px" font-weight="600">NEURAL (LLM · ITI)</text>
 
   <!-- Right Hemisphere: PCB Circuit & Symbolic Logic -->
   <path d="M228 222
            L262 226 L290 248 L302 278 L322 308 L326 350
            L334 374 L322 414 L318 454 L294 484 L268 506 L236 512 L228 504 Z"
-        fill="{k}" fill-opacity="0.09" stroke="{k}" stroke-width="2.3" stroke-linejoin="round"/>
-  <g fill="none" stroke="{k}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        fill="{h}" fill-opacity="0.09" stroke="{h}" stroke-width="2.3" stroke-linejoin="round"/>
+  <g fill="none" stroke="{h}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M228 254 H256 L274 272 V304"/>
     <path d="M256 254 L270 240"/>
     <path d="M228 292 H250 L264 306 H300"/>
@@ -266,18 +266,18 @@ def render_diagram(mode, p):
     <path d="M256 448 L274 430 H304"/>
     <path d="M228 484 H248 L262 498"/>
   </g>
-  <rect x="254" y="355" width="44" height="34" rx="5" fill="{bg}" stroke="{k}" stroke-width="1.9"/>
-  <text x="276" y="376" text-anchor="middle" fill="{k}" font-size="10.5px" font-weight="700">IF→✓</text>
-  <g stroke="{k}" stroke-width="1.8">
+  <rect x="254" y="355" width="44" height="34" rx="5" fill="{bg}" stroke="{h}" stroke-width="1.9"/>
+  <text x="276" y="376" text-anchor="middle" fill="{h}" font-size="10.5px" font-weight="700">IF→✓</text>
+  <g stroke="{h}" stroke-width="1.8">
     <circle cx="270" cy="240" r="3.5" fill="{bg}"/>
-    <circle cx="274" cy="272" r="3.5" fill="{k}"/>
+    <circle cx="274" cy="272" r="3.5" fill="{h}"/>
     <circle cx="300" cy="306" r="3.5" fill="{bg}"/>
-    <circle cx="322" cy="372" r="3.5" fill="{k}"/>
+    <circle cx="322" cy="372" r="3.5" fill="{h}"/>
     <circle cx="304" cy="430" r="3.5" fill="{bg}"/>
-    <circle cx="276" cy="462" r="3.5" fill="{k}"/>
+    <circle cx="276" cy="462" r="3.5" fill="{h}"/>
     <circle cx="270" cy="490" r="3.5" fill="{bg}"/>
   </g>
-  <text x="284" y="528" text-anchor="middle" fill="{k}" font-size="9.5px" font-weight="600">SYMBOLIC (Fuzzy)</text>
+  <text x="284" y="528" text-anchor="middle" fill="{h}" font-size="9.5px" font-weight="600">SYMBOLIC (Fuzzy)</text>
 
   <!-- Corpus Callosum: Bidirectional Neural <-> Symbolic Sync -->
   <g stroke="{v}" stroke-width="1.6">
