@@ -114,28 +114,42 @@ def fetch_stats():
         for entry in contrib.values()
     )
 
-    user_data = graphql(
-        f"""
-        query {{
-          user(login: "{USER}") {{
-            id
-            repositories(first: 100, ownerAffiliations: OWNER) {{
-              totalCount
-              nodes {{ name isFork }}
-            }}
-          }}
-        }}
-        """,
-        token=PRIV_TOKEN,
-    )["user"]
+    repo_nodes = []
+    repo_total = 0
+    user_id = None
+    cursor = None
+    while True:
+        user_data = graphql(
+            """
+            query($login: String!, $cursor: String) {
+              user(login: $login) {
+                id
+                repositories(first: 100, ownerAffiliations: OWNER, after: $cursor) {
+                  totalCount
+                  pageInfo { hasNextPage endCursor }
+                  nodes { name isFork stargazerCount }
+                }
+              }
+            }
+            """,
+            {"login": USER, "cursor": cursor},
+            token=PRIV_TOKEN,
+        )["user"]
+        user_id = user_data["id"]
+        repos_page = user_data["repositories"]
+        repo_total = repos_page["totalCount"]
+        repo_nodes.extend(repos_page["nodes"])
+        if not repos_page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = repos_page["pageInfo"]["endCursor"]
 
-    repo_nodes = user_data["repositories"]["nodes"]
     stats = {
-        "repos": user_data["repositories"]["totalCount"],
+        "repos": repo_total,
+        "stars": sum(node["stargazerCount"] for node in repo_nodes),
         "commits": commits,
     }
     owned_repos = [node["name"] for node in repo_nodes if not node["isFork"]]
-    stats.update(count_lines_of_code(owned_repos, user_data["id"]))
+    stats.update(count_lines_of_code(owned_repos, user_id))
     return stats
 
 
@@ -330,6 +344,14 @@ def kv_pair(k1, v1, k2, v2):
     return left + [(" | ", "d")] + right
 
 
+def kv_triple(k1, v1, k2, v2, k3, v3):
+    """Format three key-value entries on one row."""
+    left = kv(k1, v1, 20)
+    mid = kv(k2, v2, 16)
+    right = kv(k3, v3, LINE_WIDTH - 42)
+    return left + [(" | ", "d")] + mid + [(" | ", "d")] + right
+
+
 def section_rule(title):
     """Format a section header with a horizontal rule."""
     label = f"─ {title} "
@@ -376,7 +398,11 @@ def info_lines(stats):
         kv("alphaXiv", "alphaxiv.org/@himanshu-tripathi"),
         [],
         section_rule("GitHub Activity (Auto-Updated)"),
-        kv_pair("Repositories", fmt(stats["repos"]), "Commits", fmt(stats["commits"])),
+        kv_triple(
+            "Repositories", fmt(stats["repos"]),
+            "Stars", fmt(stats["stars"]),
+            "Commits", fmt(stats["commits"]),
+        ),
         [
             ("Lines of Code: ", "k"),
             (fmt(stats["loc"]), "v"),
@@ -427,8 +453,9 @@ def render(mode, stats):
 def selfcheck():
     """Verify line-width alignment before writing SVG files."""
     sample = {
-        "repos": 14,
-        "commits": 88,
+        "repos": 25,
+        "stars": 66,
+        "commits": 111,
         "loc": 1776474,
         "loc_add": 3450764,
         "loc_del": 1674290,
