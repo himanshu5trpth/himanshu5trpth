@@ -108,7 +108,10 @@ def fetch_stats():
         "{ totalCommitContributions restrictedContributionsCount }"
         for year in range(JOINED_YEAR, current_year + 1)
     )
-    contrib = graphql(f'query {{ user(login: "{USER}") {{ {year_blocks} }} }}')["user"]
+    contrib = graphql(
+        f'query {{ user(login: "{USER}") {{ {year_blocks} }} }}',
+        token=PRIV_TOKEN,
+    )["user"]
     commits = sum(
         entry["totalCommitContributions"] + entry["restrictedContributionsCount"]
         for entry in contrib.values()

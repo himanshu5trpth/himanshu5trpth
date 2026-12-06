@@ -20,7 +20,7 @@ jobs:
         run: python update_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          ACCESS_TOKEN: ${{ secrets.PRIVATE_REPO_ACCESS_TOKEN || secrets.ACCESS_TOKEN }}
       - name: Commit updated SVG cards
         run: |
           git config user.name "github-actions[bot]"
